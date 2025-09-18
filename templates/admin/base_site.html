@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Administration Divalt{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/divalt-admin.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+        /* Force l'affichage du logo */
+        .logo img, 
+        img[src*="logo_diversite-alternative"] {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            max-height: 50px !important;
+            width: auto !important;
+            margin: 10px auto !important;
+        }
+        
+        /* Logo dans le header */
+        #header .logo {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 10px !important;
+        }
+        
+        #header .logo img {
+            display: block !important;
+            max-height: 45px !important;
+            width: auto !important;
+        }
+        
+        /* Titre avec logo */
+        #header h1 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 15px !important;
+        }
+        
+        /* Forcer l'affichage pour admin-interface */
+        .admin-interface-logo,
+        .navbar-brand img,
+        [src*="admin-interface/logo/"] {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
+{% endblock %}
+
+{% block branding %}
+    <div class="logo">
+        <img src="{% static 'admin-interface/logo/logo_diversite-alternative.png' %}" 
+             alt="Diversité Alternative" 
+             style="display: block; max-height: 45px; width: auto;">
+    </div>
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}">
+            Administration Divalt
+        </a>
+    </h1>
+{% endblock %}
