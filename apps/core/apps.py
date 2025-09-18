@@ -1,0 +1,11 @@
+from django.apps import AppConfig
+
+
+class CoreConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.core"
+    verbose_name = "Core Application"
+
+    def ready(self):
+        """Importer la configuration de l'admin quand l'application est prête."""
+        from . import admin_config  # Import de la configuration de l'admin

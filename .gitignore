@@ -1,0 +1,11 @@
+
+.venv/
+__pycache__/
+# Egalement tous les fichiers dans __pycache__/ *
+__pycache__/*
+
+*.pyc
+*.pyo
+*.pyd
+#db.sqlite3
+.env
