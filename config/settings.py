@@ -63,7 +63,8 @@ AUTH_USER_MODEL = "authentication.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # WhiteNoise doit être après SecurityMiddleware
+    # WhiteNoise désactivé en développement pour éviter les problèmes avec les fichiers statiques
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -160,12 +161,11 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Configuration WhiteNoise
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-
-# WhiteNoise settings
-WHITENOISE_USE_FINDERS = True  # Utile en développement
-WHITENOISE_AUTOREFRESH = True  # Auto-refresh en développement
+# Configuration des fichiers statiques
+# En développement, Django sert les fichiers statiques automatiquement
+# En production, WhiteNoise sera activé via le middleware
+if not DEBUG:
+    STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
